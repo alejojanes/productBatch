@@ -47,7 +47,7 @@ public class ProductProcessor implements ItemProcessor<Product, com.sumiprint.pr
 		log.info("Resultado integracion {}",res);
 		ControlProcess controlProcessCursor = new ControlProcess();
 		controlProcessCursor.setProcess(PROCESS);
-		controlProcessCursor.setLastId(item.getId());
+		controlProcessCursor.setLastId(item.getFechacreacion());
 		controlProcessCursor.setLastDate(LocalDateTime.now());
 
 		return controlProcessCursor;

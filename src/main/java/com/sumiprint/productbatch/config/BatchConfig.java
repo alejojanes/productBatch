@@ -132,6 +132,7 @@ public class BatchConfig {
             product.setGrupo(resultSet.getString("grupo"));
             product.setDescripcionGrupo(resultSet.getString("descripcionGrupo"));
             product.setPrecioUnitario(resultSet.getBigDecimal("precioUnitario"));
+            product.setFechacreacion(resultSet.getString("fechacreacion"));
             return product;
         });
 
@@ -150,7 +151,7 @@ public class BatchConfig {
             public ControlProcess process(Product item) throws Exception{
 
                 globalItemMap.compute("globalItem", (key, currentValue) -> {
-                    if (currentValue == null || item.getId() > currentValue.getId()) {
+                    if (currentValue == null || !item.getFechacreacion().equals(currentValue.getFechacreacion())) {
                         log.info("Updating globalItem with new item: {}", item);
                         return item;
                     }
@@ -222,7 +223,7 @@ public class BatchConfig {
                             Product latestItem = globalItemMap.get("globalItem");
                             if (latestItem != null && latestItem.getItem() != null) {
                                 log.info("Datos {}-{}/{}/{}",queryEventCursorUpdate,LocalDateTime.now(),latestItem.getItem(),PROCESS);
-                                int rowsAffected = controlProcessRepository.updateControl(LocalDateTime.now(),latestItem.getId(),PROCESS);
+                                int rowsAffected = controlProcessRepository.updateControl(LocalDateTime.now(),latestItem.getFechacreacion(),PROCESS);
 
                                 log.info("Se actualiza cursor en BD con cursor_id: {} last_date: {} filas {}",
                                         latestItem.getId(),
