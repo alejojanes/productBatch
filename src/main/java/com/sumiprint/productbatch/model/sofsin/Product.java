@@ -11,6 +11,7 @@ public class Product {
     private String descripcionGrupo;
     private BigDecimal precioUnitario;
     private String fechacreacion;
+    private String propietario;
 
     public Long getId() {
         return id;
@@ -68,6 +69,14 @@ public class Product {
         this.fechacreacion = fechacreacion;
     }
 
+    public String getPropietario() {
+        return propietario;
+    }
+
+    public void setPropietario(String propietario) {
+        this.propietario = propietario;
+    }
+
     @Override
     public String toString() {
         return "{" +
@@ -77,6 +86,7 @@ public class Product {
                 ", descripcionGrupo='" + descripcionGrupo + '\'' +
                 ", precioUnitario=" + precioUnitario +
                 ", fechacreacion=" + fechacreacion +
+                ", propietario=" + propietario +
                 '}';
     }
 }

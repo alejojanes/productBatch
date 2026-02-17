@@ -133,6 +133,7 @@ public class BatchConfig {
             product.setDescripcionGrupo(resultSet.getString("descripcionGrupo"));
             product.setPrecioUnitario(resultSet.getBigDecimal("precioUnitario"));
             product.setFechacreacion(resultSet.getString("fechacreacion"));
+            product.setPropietario(resultSet.getString("propietario"));
             return product;
         });
 

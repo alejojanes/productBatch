@@ -15,6 +15,7 @@ public interface ProductMapper {
     @Mapping(expression = "java(product.getPrecioUnitario())", target = "hs_price_cop")
     @Mapping(expression = "java(product.getPrecioUnitario())", target = "hs_price_usd")
     @Mapping(expression = "java(product.getPrecioUnitario())", target = "hs_price_mxn")
+    @Mapping(source = "propietario", target = "propietario_sofsin")
     Item fromTercero(Product product);
 
 

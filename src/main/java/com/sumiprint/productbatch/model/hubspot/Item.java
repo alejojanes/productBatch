@@ -11,6 +11,7 @@ public class Item {
     private BigDecimal hs_price_cop;
     private BigDecimal hs_price_usd;
     private BigDecimal hs_price_mxn;
+    private String propietario_sofsin;
 
     public String getHs_sku() {
         return hs_sku;
@@ -68,6 +69,14 @@ public class Item {
         this.hs_price_mxn = hs_price_mxn;
     }
 
+    public String getPropietario_sofsin() {
+        return propietario_sofsin;
+    }
+
+    public void setPropietario_sofsin(String propietario_sofsin) {
+        this.propietario_sofsin = propietario_sofsin;
+    }
+
     @Override
     public String toString() {
         return "Item{" +
@@ -78,6 +87,7 @@ public class Item {
                 ", hs_price_cop=" + hs_price_cop +
                 ", hs_price_usd=" + hs_price_usd +
                 ", hs_price_mxn=" + hs_price_mxn +
+                ", propietario_sofsin=" + propietario_sofsin +
                 '}';
     }
 }
